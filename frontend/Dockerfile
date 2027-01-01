@@ -7,7 +7,7 @@ RUN npm ci
 
 RUN npm run build -- --configuration=production
 
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
 
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
