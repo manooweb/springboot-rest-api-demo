@@ -1,6 +1,7 @@
 spring:
   datasource:
-    url: jdbc:postgresql://${PGHOST}:${PGPORT}/${PGDATABASE}
+    # The database only accepts encrypted connections with a client certificate (mTLS)
+    url: jdbc:postgresql://${PGHOST}:${PGPORT}/${PGDATABASE}?sslmode=verify-full&sslrootcert=${PGSSLROOTCERT}&sslcert=${PGSSLCERT}&sslkey=${PGSSLKEY}
     username: ${PGUSER}
     password: ${PGPASSWORD}
 
